@@ -1,0 +1,254 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Divya Shukla | Profile</title>
+  <script>
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch (_) {}
+      const theme = saved === 'light' || saved === 'dark' ? saved :
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').content = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf3f8; --card: #fff; --text: #17283b; --muted: #485b70;
+      --line: #d3dfe9; --badge: #e6f1fb; --badge-text: #204d75;
+      --primary: #205b89; --on-primary: #fff; --focus: #0876bd;
+      --shadow: 0 14px 40px rgba(33, 62, 88, .13);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101a27; --card: #1b2a3b; --text: #f0f5fc; --muted: #b5c6d9;
+      --line: #3c5066; --badge: #263f58; --badge-text: #c4e2ff;
+      --primary: #9bd0fb; --on-primary: #102b42; --focus: #8ed0ff;
+      --shadow: 0 14px 40px rgba(0, 0, 0, .3);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    html:not(.ready) *, html:not(.ready) *::before, html:not(.ready) *::after { transition: none !important; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh;
+      background: var(--page); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      transition: background-color .25s, color .25s;
+    }
+    .page { width: min(100% - 32px, 850px); margin: 0 auto; }
+    .topbar { display: flex; justify-content: flex-end; padding: 16px 0; }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-button, .action, .project-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; color: var(--text); background: var(--card);
+      border: 1px solid var(--line); border-radius: 12px; text-decoration: none;
+      transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+    }
+    .icon-button { width: 44px; height: 44px; flex: none; }
+    .sun, [data-theme="dark"] .moon { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+    .profile, .project {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 22px; box-shadow: var(--shadow); min-width: 0;
+      transition: background-color .25s, border-color .25s, box-shadow .25s, transform .2s;
+    }
+    .profile { overflow: hidden; }
+    .cover {
+      height: 105px;
+      background: repeating-linear-gradient(125deg, transparent 0 32px, #ffffff18 33px 34px, transparent 35px 58px),
+        linear-gradient(115deg, #235c87, #287d91 58%, #329a9c);
+    }
+    .profile-body { padding: 0 clamp(20px, 5vw, 36px) 28px; }
+    .avatar {
+      position: relative; display: grid; place-items: center;
+      width: 88px; height: 88px; margin-top: -44px;
+      border: 5px solid var(--card); border-radius: 50%;
+      background: #d5e9f5; color: #204a68; font-size: 28px; font-weight: 750;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 { margin-top: 12px; font-size: clamp(30px, 6vw, 42px); line-height: 1.18; letter-spacing: -.04em; }
+    .role { min-height: 1.6em; font-size: 18px; font-weight: 650; color: var(--muted); }
+    .typing::after { content: '|'; color: var(--primary); margin-left: 2px; }
+    .bio { margin: 18px 0; max-width: 72ch; color: var(--muted); }
+    .stat { font-weight: 650; margin-bottom: 20px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .badges li {
+      background: var(--badge); color: var(--badge-text); border-radius: 999px;
+      padding: 5px 12px; font-size: 14px; font-weight: 600;
+      transition: background-color .25s, color .25s, transform .2s;
+    }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .action { min-height: 44px; padding: 9px 15px; font-weight: 650; }
+    .primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .socials { display: flex; gap: 8px; flex-wrap: wrap; }
+    .socials svg { fill: currentColor; stroke: none; }
+    .status { color: var(--muted); overflow-wrap: anywhere; font-size: 14px; }
+    .status:empty { display: none; }
+    .projects { margin-top: 28px; }
+    .projects h2 { font-size: 26px; letter-spacing: -.03em; margin-bottom: 12px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project { padding: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .project h3 { font-size: 20px; line-height: 1.3; }
+    .project p { color: var(--muted); }
+    .project-link { margin-top: auto; padding: 7px 12px; min-height: 44px; font-weight: 600; }
+    footer { padding: 24px 0; color: var(--muted); text-align: center; font-size: 14px; }
+    @media (hover: hover) and (pointer: fine) {
+      .profile:hover, .project:hover { transform: translateY(-3px); }
+      .badges li:hover, .icon-button:hover, .action:hover, .project-link:hover { transform: translateY(-2px); }
+    }
+    @media (max-width: 620px) {
+      .project-grid { grid-template-columns: minmax(0, 1fr); }
+      .cover { height: 88px; }
+      .profile-body { padding-bottom: 22px; }
+      .project { padding: 18px; }
+      .status { flex-basis: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <button class="icon-button" id="theme" type="button" aria-label="Toggle color theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </header>
+    <main>
+      <section class="profile" aria-labelledby="name">
+        <div class="cover" aria-hidden="true"></div>
+        <div class="profile-body">
+          <div class="avatar" aria-hidden="true">DS</div>
+          <h1 id="name">Divya Shukla</h1>
+          <p class="role"><span class="sr-only">Aspiring Software Engineer</span><span id="typed" aria-hidden="true">Aspiring Software Engineer</span></p>
+          <p class="bio">CSE undergraduate (CGPA 8.74) with hands-on SDLC experience, including debugging and troubleshooting on a live SaaS platform. I build ASP.NET Core and Python applications and am exploring NLP and RAG-based AI systems.</p>
+          <p class="stat">200+ DSA problems solved on LeetCode &amp; Codeforces</p>
+          <ul class="badges" aria-label="Technical skills">
+            <li>Python</li><li>C# / ASP.NET Core</li><li>Machine Learning / NLP</li>
+          </ul>
+          <div class="actions">
+            <button class="action primary" id="copy" type="button">Copy Email</button>
+            <a class="action" href="Divya_Shukla_Resume.pdf" download>Download Resume</a>
+            <nav class="socials" aria-label="Social profiles">
+              <a class="icon-button" href="https://github.com/div2101" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.1-1.45-1.1-1.45-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.64.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.57c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              </a>
+              <a class="icon-button" href="https://www.linkedin.com/in/divya-shukla1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 3.5a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6ZM3.4 9.7h3.8V21H3.4V9.7Zm6.2 0h3.6v1.55h.05c.5-.95 1.73-1.85 3.57-1.85 3.82 0 4.53 2.46 4.53 5.66V21h-3.76v-5.27c0-1.26-.02-2.89-1.76-2.89-1.76 0-2.03 1.38-2.03 2.8V21H9.6V9.7Z"/></svg>
+              </a>
+              <a class="icon-button" href="https://leetcode.com/u/div2101/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode (opens in new tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4"><path d="m14 3-8 8a4 4 0 0 0 0 6l4 4a4 4 0 0 0 6 0l3-3M10 9l4-4a4 4 0 0 1 5 0M11 14h10"/></svg>
+              </a>
+            </nav>
+            <span id="status" class="status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+      <section class="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <div class="project-grid">
+          <article class="project">
+            <h3>Student Registration Web App</h3>
+            <p>ASP.NET Core MVC app with role-based authentication, course management and student registration, built with Entity Framework Core and SQL Server.</p>
+            <ul class="badges" aria-label="Project technologies"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li></ul>
+            <a class="project-link" href="https://github.com/div2101/StudentRegistrationWebApp" target="_blank" rel="noopener noreferrer" aria-label="View Student Registration Web App on GitHub (opens in new tab)">View on GitHub</a>
+          </article>
+          <article class="project">
+            <h3>Smart Road Safety System</h3>
+            <p>A project focused on improving road safety.</p>
+            <a class="project-link" href="https://github.com/div2101/Smart-Road-Safety-System" target="_blank" rel="noopener noreferrer" aria-label="View Smart Road Safety System on GitHub (opens in new tab)">View on GitHub</a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>&copy; <span id="year"></span> Divya Shukla</footer>
+  </div>
+  <script>
+    const root = document.documentElement;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
+    const themeButton = document.getElementById('theme');
+    const preference = matchMedia('(prefers-color-scheme: dark)');
+    let chosen = false;
+    try { chosen = ['light', 'dark'].includes(localStorage.getItem('profile-theme')); } catch (_) {}
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').content = theme;
+      themeButton.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
+    }
+    setTheme(root.dataset.theme);
+    themeButton.addEventListener('click', () => {
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      chosen = true;
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch (_) {}
+    });
+    preference.addEventListener('change', event => {
+      if (!chosen) setTheme(event.matches ? 'dark' : 'light');
+    });
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const typed = document.getElementById('typed');
+    const roles = ['Aspiring Software Engineer', 'Full Stack Developer', 'AI/ML Enthusiast'];
+    let timer, index = 0, length = roles[0].length, deleting = true;
+    function tick() {
+      if (deleting) {
+        length--;
+        if (length === 0) { deleting = false; index = (index + 1) % roles.length; }
+      } else {
+        length++;
+        if (length === roles[index].length) deleting = true;
+      }
+      typed.textContent = roles[index].slice(0, length);
+      timer = setTimeout(tick, deleting && length === roles[index].length ? 1800 : deleting ? 45 : 85);
+    }
+    function updateMotion() {
+      clearTimeout(timer);
+      index = 0; length = roles[0].length; deleting = true;
+      typed.textContent = roles[0];
+      typed.classList.toggle('typing', !motion.matches);
+      if (!motion.matches) timer = setTimeout(tick, 1800);
+    }
+    motion.addEventListener('change', updateMotion);
+    updateMotion();
+    const email = 'divyash2101@gmail.com';
+    const status = document.getElementById('status');
+    let statusTimer;
+    function fallbackCopy() {
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px';
+      document.body.appendChild(field);
+      field.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('Copy failed');
+      } finally {
+        field.remove();
+        document.getElementById('copy').focus();
+      }
+    }
+    document.getElementById('copy').addEventListener('click', async () => {
+      clearTimeout(statusTimer);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(email); } catch (_) { fallbackCopy(); }
+        } else { fallbackCopy(); }
+        status.textContent = 'Copied!';
+      } catch (_) { status.textContent = 'Could not copy: ' + email; }
+      statusTimer = setTimeout(() => { status.textContent = ''; }, 3500);
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
